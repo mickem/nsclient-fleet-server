@@ -87,6 +87,27 @@ pct exec <ctid> -- nano /etc/nsclient-fleet/env    # configuration; restart the 
 pct exec <ctid> -- journalctl -u nsclient-fleet -f # logs
 ```
 
+### Enrolling the first host
+
+**Hosts → Add host** returns an `nscp enroll` command. Run as it is, against the
+self-signed certificate, it fails with `certificate verify failed`: the agent checks the
+server's web certificate at enrollment, against the host's own CA bundle. Until you have
+replaced the certificate with one your machines trust, hand the agent the certificate
+itself. On the Proxmox host:
+
+```bash
+pct pull <ctid> /opt/nsclient-fleet/data/web-server.crt fleet-web.crt
+```
+
+Copy `fleet-web.crt` to the machine you are enrolling and add `--ca`:
+
+```
+nscp enroll --server https://<FLEET_HOST>:9443 --token <bootstrap-token> --ca fleet-web.crt
+```
+
+This is only needed at enrollment — afterwards the agent pins the server's mTLS
+certificate and does not consult a CA bundle again.
+
 The service runs as the unprivileged `nsclient-fleet` user under the hardened unit shipped
 with each release. If the container's systemd cannot build that sandbox, the script says so
 and installs a drop-in, `/etc/systemd/system/nsclient-fleet.service.d/lxc.conf`, that turns

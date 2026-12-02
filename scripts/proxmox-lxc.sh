@@ -305,6 +305,11 @@ The certificate is self-signed, so the browser will warn until you trust it:
 
   Configuration   pct exec $CTID -- nano $ENV_FILE
   Logs            pct exec $CTID -- journalctl -u nsclient-fleet -f
+
+Agents verify that same certificate when they enroll, so until it is replaced with a
+trusted one, copy it to each host and add --ca to the install command:
+  pct pull $CTID $INSTALL_DIR/data/web-server.crt fleet-web.crt
+  nscp enroll --server $base_url --token <token> --ca fleet-web.crt
 EOF
   if [[ -z "${FLEET_HOST:-}" && "$CT_IP" == dhcp ]]; then
     cat <<EOF
