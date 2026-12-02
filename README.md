@@ -18,6 +18,7 @@ just dev-server   # run the Rust server on http://localhost:3000
 ```
 
 Just want it running? [docs/docker.md](docs/docker.md) is one `docker run`,
+[docs/proxmox.md](docs/proxmox.md) is one command on a Proxmox VE host,
 [docs/linux-install.md](docs/linux-install.md) is the step-by-step for a Linux host, and
 [docs/windows-install.md](docs/windows-install.md) is the same for Windows.
 
@@ -50,6 +51,7 @@ Repo root is the Cargo workspace. Crates under `crates/`, frontend under `web/`.
 | [docs/linux-install.md](docs/linux-install.md) | Step by step on a Linux host: install, configure, self-signed TLS the browser trusts, first host |
 | [docs/windows-install.md](docs/windows-install.md) | The same on Windows: the binary as a service under the SCM, ACLs, the env file, the admin password hash |
 | [docs/docker.md](docs/docker.md) | The same server as a container — a one-line `docker run`, volumes, TLS, upgrades |
+| [docs/proxmox.md](docs/proxmox.md) | One command on a Proxmox VE host: an LXC container with the server installed, options, updates |
 | [docs/deployment.md](docs/deployment.md) | Running it in production: ports, certificates, every environment variable, backups, troubleshooting |
 | [docs/agent-implementation.md](docs/agent-implementation.md) | Writing an agent: enrollment, the bootstrap-token → CSR → mTLS flow |
 | [docs/agent-integration.md](docs/agent-integration.md) | The post-enrollment contract: config sync, state reporting, host facts, failure context, certificate renewal |

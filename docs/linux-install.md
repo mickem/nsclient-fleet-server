@@ -13,6 +13,7 @@ Two ways to run it, and you only need one:
 | --- | --- |
 | **This page** | The binary on the host, under systemd. Nothing to install but one file. |
 | [docker.md](docker.md) | The same binary in a container, one command. |
+| [proxmox.md](proxmox.md) | On Proxmox VE: one command creates an LXC container and does this page's steps in it. |
 
 ---
 
